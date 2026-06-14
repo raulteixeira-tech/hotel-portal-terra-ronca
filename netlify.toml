@@ -1,0 +1,9 @@
+# Configuração do deploy no Netlify (site estático exportado pelo Next.js).
+# Com isto, o Netlify já sabe como buildar e onde publicar — sem ajustes manuais.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"
