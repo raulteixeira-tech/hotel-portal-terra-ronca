@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Identidade visual — REDE GO TEX 73
+  Paleta oficial extraída da logo:
+    • Azul-marinho (texto, contorno, canton da bandeira)
+    • Vermelho (Old Glory Red — listras)
+    • Creme/pergaminho + branco (fundo vintage)
+*/
+
+:root {
+  --radius: 0.75rem;
+
+  /* Neutros creme/pergaminho */
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.25 0.05 262);
+
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: oklch(0.25 0.05 262);
+
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: oklch(0.25 0.05 262);
+
+  /* Azul-marinho (cor principal da marca) */
+  --primary: oklch(0.31 0.065 262);
+  --primary-foreground: oklch(0.97 0.012 85);
+
+  /* Pergaminho suave */
+  --secondary: oklch(0.93 0.016 80);
+  --secondary-foreground: oklch(0.3 0.05 262);
+
+  --muted: oklch(0.94 0.012 80);
+  --muted-foreground: oklch(0.48 0.03 262);
+
+  /* Vermelho vintage (destaque / call-to-action) — brick elegante */
+  --accent: oklch(0.47 0.142 27);
+  --accent-foreground: oklch(0.98 0.005 85);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 95);
+
+  --border: oklch(0.88 0.015 78);
+  --input: oklch(0.88 0.015 78);
+  --ring: oklch(0.31 0.065 262);
+
+  --chart-1: oklch(0.31 0.065 262);
+  --chart-2: oklch(0.51 0.17 26);
+  --chart-3: oklch(0.5 0.04 250);
+  --chart-4: oklch(0.62 0.1 255);
+  --chart-5: oklch(0.6 0.14 30);
+}
+
+.dark {
+  /* Azul-marinho muito escuro */
+  --background: oklch(0.2 0.03 262);
+  --foreground: oklch(0.95 0.01 85);
+
+  --card: oklch(0.24 0.035 262);
+  --card-foreground: oklch(0.95 0.01 85);
+
+  --popover: oklch(0.24 0.035 262);
+  --popover-foreground: oklch(0.95 0.01 85);
+
+  --primary: oklch(0.66 0.1 255);
+  --primary-foreground: oklch(0.16 0.03 262);
+
+  --secondary: oklch(0.3 0.03 262);
+  --secondary-foreground: oklch(0.95 0.01 85);
+
+  --muted: oklch(0.3 0.03 262);
+  --muted-foreground: oklch(0.72 0.02 80);
+
+  --accent: oklch(0.55 0.15 27);
+  --accent-foreground: oklch(0.98 0.005 85);
+
+  --destructive: oklch(0.62 0.19 25);
+  --destructive-foreground: oklch(0.98 0.01 95);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.66 0.1 255);
+
+  --chart-1: oklch(0.66 0.1 255);
+  --chart-2: oklch(0.58 0.17 27);
+  --chart-3: oklch(0.6 0.04 250);
+  --chart-4: oklch(0.68 0.1 255);
+  --chart-5: oklch(0.64 0.14 30);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Utilitários de marca */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grain {
+    background-image: radial-gradient(
+      oklch(0 0 0 / 4%) 1px,
+      transparent 1px
+    );
+    background-size: 4px 4px;
+  }
+}
